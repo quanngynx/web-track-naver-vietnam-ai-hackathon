@@ -1,0 +1,1725 @@
+{
+	"info": {
+		"_postman_id": "403d76c8-4547-402f-8047-8a1f0ba55763",
+		"name": "Naver Web",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "33077835"
+	},
+	"item": [
+		{
+			"name": "hello",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3009/api",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3009",
+					"path": [
+						"api"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "task",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"title\": \"Complete project documentation\",\r\n    \"description\": \"Write comprehensive documentation for the Tasks module\",\r\n    \"deadline\": \"2025-12-31T23:59:59.000Z\",\r\n    \"estimatedTime\": 120\r\n  }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3009/api/tasks",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3009",
+					"path": [
+						"api",
+						"tasks"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Basic Task Creation",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"title\": \"Complete project documentation\",\r\n    \"description\": \"Write comprehensive documentation for the Tasks module\",\r\n    \"deadline\": \"2024-12-31T23:59:59.000Z\",\r\n    \"estimatedTime\": 120\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3009/api/tasks",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3009",
+							"path": [
+								"api",
+								"tasks"
+							]
+						}
+					},
+					"status": "Bad Request",
+					"code": 400,
+					"_postman_previewlanguage": null,
+					"header": [
+						{
+							"key": "X-Powered-By",
+							"value": "Express"
+						},
+						{
+							"key": "Vary",
+							"value": "Origin, Accept-Encoding"
+						},
+						{
+							"key": "Access-Control-Allow-Credentials",
+							"value": "true"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Content-Length",
+							"value": "144"
+						},
+						{
+							"key": "ETag",
+							"value": "W/\"90-+kk1Wzcp9f4DtSBw78AwTMoSKQU\""
+						},
+						{
+							"key": "Date",
+							"value": "Sun, 14 Sep 2025 23:17:44 GMT"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=5"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"message\": \"Validation failed\",\n    \"errors\": [\n        {\n            \"field\": \"deadline\",\n            \"message\": \"Invalid input: expected date, received string\",\n            \"parameterType\": \"body\"\n        }\n    ]\n}"
+				},
+				{
+					"name": "only required fields",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"title\": \"Review code changes\",\r\n    \"deadline\": \"2024-12-25T18:00:00.000Z\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3009/api/tasks",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3009",
+							"path": [
+								"api",
+								"tasks"
+							]
+						}
+					},
+					"status": "Bad Request",
+					"code": 400,
+					"_postman_previewlanguage": null,
+					"header": [
+						{
+							"key": "X-Powered-By",
+							"value": "Express"
+						},
+						{
+							"key": "Vary",
+							"value": "Origin, Accept-Encoding"
+						},
+						{
+							"key": "Access-Control-Allow-Credentials",
+							"value": "true"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Content-Length",
+							"value": "144"
+						},
+						{
+							"key": "ETag",
+							"value": "W/\"90-+kk1Wzcp9f4DtSBw78AwTMoSKQU\""
+						},
+						{
+							"key": "Date",
+							"value": "Sun, 14 Sep 2025 23:19:04 GMT"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=5"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"message\": \"Validation failed\",\n    \"errors\": [\n        {\n            \"field\": \"deadline\",\n            \"message\": \"Invalid input: expected date, received string\",\n            \"parameterType\": \"body\"\n        }\n    ]\n}"
+				},
+				{
+					"name": "success",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"title\": \"Complete project documentation\",\r\n    \"description\": \"Write comprehensive documentation for the Tasks module\",\r\n    \"deadline\": \"2025-12-31T23:59:59.000Z\",\r\n    \"estimatedTime\": 120\r\n  }",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3009/api/tasks",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3009",
+							"path": [
+								"api",
+								"tasks"
+							]
+						}
+					},
+					"status": "Created",
+					"code": 201,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "X-Powered-By",
+							"value": "Express"
+						},
+						{
+							"key": "Vary",
+							"value": "Origin, Accept-Encoding"
+						},
+						{
+							"key": "Access-Control-Allow-Credentials",
+							"value": "true"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json",
+							"description": "",
+							"type": "text"
+						},
+						{
+							"key": "Content-Length",
+							"value": "301"
+						},
+						{
+							"key": "ETag",
+							"value": "W/\"12d-uynmiANZf8RRaR+gO7BwapiNcKg\""
+						},
+						{
+							"key": "Date",
+							"value": "Sun, 14 Sep 2025 23:24:34 GMT"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=5"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"_id\": \"68c74eb26d3923c66fbe072f\",\n    \"title\": \"Complete project documentation\",\n    \"description\": \"Write comprehensive documentation for the Tasks module\",\n    \"status\": \"pending\",\n    \"deadline\": \"2025-12-31T23:59:59.000Z\",\n    \"estimatedTime\": 120,\n    \"createdAt\": \"2025-09-14T23:24:34.604Z\",\n    \"updatedAt\": \"2025-09-14T23:24:34.604Z\"\n}"
+				}
+			]
+		},
+		{
+			"name": "task",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3009/api/tasks",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3009",
+					"path": [
+						"api",
+						"tasks"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "success",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3009/api/tasks",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3009",
+							"path": [
+								"api",
+								"tasks"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": null,
+					"header": [
+						{
+							"key": "X-Powered-By",
+							"value": "Express"
+						},
+						{
+							"key": "Vary",
+							"value": "Origin, Accept-Encoding"
+						},
+						{
+							"key": "Access-Control-Allow-Credentials",
+							"value": "true"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Content-Length",
+							"value": "373"
+						},
+						{
+							"key": "ETag",
+							"value": "W/\"175-/T5EEcIkWcj8TSt7RU9AoxdPV9c\""
+						},
+						{
+							"key": "Date",
+							"value": "Sun, 14 Sep 2025 23:25:25 GMT"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=5"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"tasks\": [\n        {\n            \"_id\": \"68c74eb26d3923c66fbe072f\",\n            \"title\": \"Complete project documentation\",\n            \"description\": \"Write comprehensive documentation for the Tasks module\",\n            \"status\": \"pending\",\n            \"deadline\": \"2025-12-31T23:59:59.000Z\",\n            \"estimatedTime\": 120,\n            \"createdAt\": \"2025-09-14T23:24:34.604Z\",\n            \"updatedAt\": \"2025-09-14T23:24:34.604Z\"\n        }\n    ],\n    \"pagination\": {\n        \"page\": 1,\n        \"limit\": 10,\n        \"total\": 1,\n        \"totalPages\": 1\n    }\n}"
+				},
+				{
+					"name": "success with query",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3009/api/tasks?page=1&limit=5",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3009",
+							"path": [
+								"api",
+								"tasks"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "5"
+								}
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": null,
+					"header": [
+						{
+							"key": "X-Powered-By",
+							"value": "Express"
+						},
+						{
+							"key": "Vary",
+							"value": "Origin, Accept-Encoding"
+						},
+						{
+							"key": "Access-Control-Allow-Credentials",
+							"value": "true"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Content-Length",
+							"value": "372"
+						},
+						{
+							"key": "ETag",
+							"value": "W/\"174-ii0t2TFXAqfTgh+GetVisp9G2xg\""
+						},
+						{
+							"key": "Date",
+							"value": "Sun, 14 Sep 2025 23:25:52 GMT"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=5"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"tasks\": [\n        {\n            \"_id\": \"68c74eb26d3923c66fbe072f\",\n            \"title\": \"Complete project documentation\",\n            \"description\": \"Write comprehensive documentation for the Tasks module\",\n            \"status\": \"pending\",\n            \"deadline\": \"2025-12-31T23:59:59.000Z\",\n            \"estimatedTime\": 120,\n            \"createdAt\": \"2025-09-14T23:24:34.604Z\",\n            \"updatedAt\": \"2025-09-14T23:24:34.604Z\"\n        }\n    ],\n    \"pagination\": {\n        \"page\": 1,\n        \"limit\": 5,\n        \"total\": 1,\n        \"totalPages\": 1\n    }\n}"
+				},
+				{
+					"name": "success with pending",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3009/api/tasks?status=pending",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3009",
+							"path": [
+								"api",
+								"tasks"
+							],
+							"query": [
+								{
+									"key": "status",
+									"value": "pending"
+								}
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": null,
+					"header": [
+						{
+							"key": "X-Powered-By",
+							"value": "Express"
+						},
+						{
+							"key": "Vary",
+							"value": "Origin, Accept-Encoding"
+						},
+						{
+							"key": "Access-Control-Allow-Credentials",
+							"value": "true"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Content-Length",
+							"value": "373"
+						},
+						{
+							"key": "ETag",
+							"value": "W/\"175-/T5EEcIkWcj8TSt7RU9AoxdPV9c\""
+						},
+						{
+							"key": "Date",
+							"value": "Sun, 14 Sep 2025 23:26:30 GMT"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=5"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"tasks\": [\n        {\n            \"_id\": \"68c74eb26d3923c66fbe072f\",\n            \"title\": \"Complete project documentation\",\n            \"description\": \"Write comprehensive documentation for the Tasks module\",\n            \"status\": \"pending\",\n            \"deadline\": \"2025-12-31T23:59:59.000Z\",\n            \"estimatedTime\": 120,\n            \"createdAt\": \"2025-09-14T23:24:34.604Z\",\n            \"updatedAt\": \"2025-09-14T23:24:34.604Z\"\n        }\n    ],\n    \"pagination\": {\n        \"page\": 1,\n        \"limit\": 10,\n        \"total\": 1,\n        \"totalPages\": 1\n    }\n}"
+				},
+				{
+					"name": "success with search",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3009/api/tasks?search=documentation",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3009",
+							"path": [
+								"api",
+								"tasks"
+							],
+							"query": [
+								{
+									"key": "search",
+									"value": "documentation"
+								}
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": null,
+					"header": [
+						{
+							"key": "X-Powered-By",
+							"value": "Express"
+						},
+						{
+							"key": "Vary",
+							"value": "Origin, Accept-Encoding"
+						},
+						{
+							"key": "Access-Control-Allow-Credentials",
+							"value": "true"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Content-Length",
+							"value": "373"
+						},
+						{
+							"key": "ETag",
+							"value": "W/\"175-/T5EEcIkWcj8TSt7RU9AoxdPV9c\""
+						},
+						{
+							"key": "Date",
+							"value": "Sun, 14 Sep 2025 23:27:12 GMT"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=5"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"tasks\": [\n        {\n            \"_id\": \"68c74eb26d3923c66fbe072f\",\n            \"title\": \"Complete project documentation\",\n            \"description\": \"Write comprehensive documentation for the Tasks module\",\n            \"status\": \"pending\",\n            \"deadline\": \"2025-12-31T23:59:59.000Z\",\n            \"estimatedTime\": 120,\n            \"createdAt\": \"2025-09-14T23:24:34.604Z\",\n            \"updatedAt\": \"2025-09-14T23:24:34.604Z\"\n        }\n    ],\n    \"pagination\": {\n        \"page\": 1,\n        \"limit\": 10,\n        \"total\": 1,\n        \"totalPages\": 1\n    }\n}"
+				}
+			]
+		},
+		{
+			"name": "task - stats",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3009/api/tasks/stats",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3009",
+					"path": [
+						"api",
+						"tasks",
+						"stats"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "success",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3009/api/tasks/stats",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3009",
+							"path": [
+								"api",
+								"tasks",
+								"stats"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": null,
+					"header": [
+						{
+							"key": "X-Powered-By",
+							"value": "Express"
+						},
+						{
+							"key": "Vary",
+							"value": "Origin, Accept-Encoding"
+						},
+						{
+							"key": "Access-Control-Allow-Credentials",
+							"value": "true"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Content-Length",
+							"value": "66"
+						},
+						{
+							"key": "ETag",
+							"value": "W/\"42-H9aGEQ2Nln/oD2l4XO8lzyC7frM\""
+						},
+						{
+							"key": "Date",
+							"value": "Sun, 14 Sep 2025 23:27:57 GMT"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=5"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"total\": 1,\n    \"pending\": 1,\n    \"inProgress\": 0,\n    \"completed\": 0,\n    \"cancelled\": 0\n}"
+				}
+			]
+		},
+		{
+			"name": "task - id",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3009/api/tasks/{{task_id}}",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3009",
+					"path": [
+						"api",
+						"tasks",
+						"{{task_id}}"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "success",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3009/api/tasks/{{task_id}}",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3009",
+							"path": [
+								"api",
+								"tasks",
+								"{{task_id}}"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": null,
+					"header": [
+						{
+							"key": "X-Powered-By",
+							"value": "Express"
+						},
+						{
+							"key": "Vary",
+							"value": "Origin, Accept-Encoding"
+						},
+						{
+							"key": "Access-Control-Allow-Credentials",
+							"value": "true"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Content-Length",
+							"value": "301"
+						},
+						{
+							"key": "ETag",
+							"value": "W/\"12d-uynmiANZf8RRaR+gO7BwapiNcKg\""
+						},
+						{
+							"key": "Date",
+							"value": "Sun, 14 Sep 2025 23:29:04 GMT"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=5"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"_id\": \"68c74eb26d3923c66fbe072f\",\n    \"title\": \"Complete project documentation\",\n    \"description\": \"Write comprehensive documentation for the Tasks module\",\n    \"status\": \"pending\",\n    \"deadline\": \"2025-12-31T23:59:59.000Z\",\n    \"estimatedTime\": 120,\n    \"createdAt\": \"2025-09-14T23:24:34.604Z\",\n    \"updatedAt\": \"2025-09-14T23:24:34.604Z\"\n}"
+				}
+			]
+		},
+		{
+			"name": "task - patch",
+			"request": {
+				"method": "PATCH",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"title\": \"Updated task title\",\r\n    \"description\": \"Updated description with more details\"\r\n  }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3009/api/tasks/{{task_id}}",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3009",
+					"path": [
+						"api",
+						"tasks",
+						"{{task_id}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "task - delete",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3009/api/tasks/{{task_id}}",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3009",
+					"path": [
+						"api",
+						"tasks",
+						"{{task_id}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "calendar",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3009/api/calendar/day?date=2024-12-20&userId=507f1f77bcf86cd799439011",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3009",
+					"path": [
+						"api",
+						"calendar",
+						"day"
+					],
+					"query": [
+						{
+							"key": "date",
+							"value": "2024-12-20"
+						},
+						{
+							"key": "userId",
+							"value": "507f1f77bcf86cd799439011"
+						}
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "succ",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3009/api/calendar/day?date=2024-12-20",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3009",
+							"path": [
+								"api",
+								"calendar",
+								"day"
+							],
+							"query": [
+								{
+									"key": "date",
+									"value": "2024-12-20"
+								}
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": null,
+					"header": [
+						{
+							"key": "X-Powered-By",
+							"value": "Express"
+						},
+						{
+							"key": "Vary",
+							"value": "Origin, Accept-Encoding"
+						},
+						{
+							"key": "Access-Control-Allow-Credentials",
+							"value": "true"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "ETag",
+							"value": "W/\"48d-TTq8kRQye1jKQdQgmHO+3Ai/MJM\""
+						},
+						{
+							"key": "Content-Encoding",
+							"value": "br"
+						},
+						{
+							"key": "Date",
+							"value": "Mon, 15 Sep 2025 02:31:56 GMT"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=5"
+						},
+						{
+							"key": "Transfer-Encoding",
+							"value": "chunked"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"date\": \"2024-12-20\",\n    \"tasks\": [\n        {\n            \"_id\": \"68c7710dc16dac368032a384\",\n            \"title\": \"Database Optimization\",\n            \"description\": \"Optimize database queries and add necessary indexes\",\n            \"status\": \"in-progress\",\n            \"deadline\": \"2024-12-20T09:00:00.000Z\",\n            \"estimatedTime\": 300,\n            \"actualTime\": 0,\n            \"userId\": \"68c7710dc16dac368032a374\",\n            \"createdAt\": \"2025-09-15T01:51:09.584Z\",\n            \"updatedAt\": \"2025-09-15T01:51:09.584Z\"\n        },\n        {\n            \"_id\": \"68c7710dc16dac368032a38a\",\n            \"title\": \"Infrastructure Security Audit\",\n            \"description\": \"Conduct comprehensive security audit of all infrastructure\",\n            \"status\": \"in-progress\",\n            \"deadline\": \"2024-12-20T09:00:00.000Z\",\n            \"estimatedTime\": 480,\n            \"actualTime\": 0,\n            \"userId\": \"68c7710dc16dac368032a376\",\n            \"createdAt\": \"2025-09-15T01:51:09.584Z\",\n            \"updatedAt\": \"2025-09-15T01:51:09.584Z\"\n        },\n        {\n            \"_id\": \"68c7710dc16dac368032a37b\",\n            \"title\": \"Project Planning and Roadmap\",\n            \"description\": \"Create comprehensive project roadmap and timeline for Q1 2025\",\n            \"status\": \"pending\",\n            \"deadline\": \"2024-12-20T15:30:00.000Z\",\n            \"estimatedTime\": 180,\n            \"actualTime\": 0,\n            \"userId\": \"68c7710dc16dac368032a372\",\n            \"createdAt\": \"2025-09-15T01:51:09.584Z\",\n            \"updatedAt\": \"2025-09-15T01:51:09.584Z\"\n        }\n    ],\n    \"totalTasks\": 3,\n    \"completedTasks\": 0,\n    \"pendingTasks\": 1,\n    \"inProgressTasks\": 2\n}"
+				},
+				{
+					"name": "New Request",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3009/api/calendar/day?date=2024-12-20&userId=507f1f77bcf86cd799439011",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3009",
+							"path": [
+								"api",
+								"calendar",
+								"day"
+							],
+							"query": [
+								{
+									"key": "date",
+									"value": "2024-12-20"
+								},
+								{
+									"key": "userId",
+									"value": "507f1f77bcf86cd799439011"
+								}
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": null,
+					"header": [
+						{
+							"key": "X-Powered-By",
+							"value": "Express"
+						},
+						{
+							"key": "Vary",
+							"value": "Origin, Accept-Encoding"
+						},
+						{
+							"key": "Access-Control-Allow-Credentials",
+							"value": "true"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Content-Length",
+							"value": "103"
+						},
+						{
+							"key": "ETag",
+							"value": "W/\"67-oD36dxIMsffROUYdbblUNS31BDY\""
+						},
+						{
+							"key": "Date",
+							"value": "Mon, 15 Sep 2025 02:33:33 GMT"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=5"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"date\": \"2024-12-20\",\n    \"tasks\": [],\n    \"totalTasks\": 0,\n    \"completedTasks\": 0,\n    \"pendingTasks\": 0,\n    \"inProgressTasks\": 0\n}"
+				}
+			]
+		},
+		{
+			"name": "calendar -week",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3009/api/calendar/week?start=2024-12-16",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3009",
+					"path": [
+						"api",
+						"calendar",
+						"week"
+					],
+					"query": [
+						{
+							"key": "start",
+							"value": "2024-12-16"
+						}
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "success",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3009/api/calendar/week?start=2024-12-16",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3009",
+							"path": [
+								"api",
+								"calendar",
+								"week"
+							],
+							"query": [
+								{
+									"key": "start",
+									"value": "2024-12-16"
+								}
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": null,
+					"header": [
+						{
+							"key": "X-Powered-By",
+							"value": "Express"
+						},
+						{
+							"key": "Vary",
+							"value": "Origin, Accept-Encoding"
+						},
+						{
+							"key": "Access-Control-Allow-Credentials",
+							"value": "true"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "ETag",
+							"value": "W/\"17e0-PWqKGpCsOqryEMQAgKg67UhMMQ4\""
+						},
+						{
+							"key": "Content-Encoding",
+							"value": "br"
+						},
+						{
+							"key": "Date",
+							"value": "Mon, 15 Sep 2025 02:34:46 GMT"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=5"
+						},
+						{
+							"key": "Transfer-Encoding",
+							"value": "chunked"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"startDate\": \"2024-12-16\",\n    \"endDate\": \"2024-12-22\",\n    \"days\": [\n        {\n            \"date\": \"2024-12-16\",\n            \"tasks\": [],\n            \"totalTasks\": 0,\n            \"completedTasks\": 0,\n            \"pendingTasks\": 0,\n            \"inProgressTasks\": 0\n        },\n        {\n            \"date\": \"2024-12-17\",\n            \"tasks\": [\n                {\n                    \"_id\": \"68c7710dc16dac368032a383\",\n                    \"title\": \"API Documentation\",\n                    \"description\": \"Create comprehensive API documentation for all endpoints\",\n                    \"status\": \"completed\",\n                    \"deadline\": \"2024-12-17T12:00:00.000Z\",\n                    \"estimatedTime\": 240,\n                    \"actualTime\": 220,\n                    \"userId\": \"68c7710dc16dac368032a374\",\n                    \"createdAt\": \"2025-09-15T01:51:09.584Z\",\n                    \"updatedAt\": \"2025-09-15T01:51:09.584Z\"\n                },\n                {\n                    \"_id\": \"68c7710dc16dac368032a393\",\n                    \"title\": \"Test Automation Framework\",\n                    \"description\": \"Develop comprehensive test automation framework\",\n                    \"status\": \"completed\",\n                    \"deadline\": \"2024-12-17T14:00:00.000Z\",\n                    \"estimatedTime\": 360,\n                    \"actualTime\": 340,\n                    \"userId\": \"68c7710dc16dac368032a379\",\n                    \"createdAt\": \"2025-09-15T01:51:09.584Z\",\n                    \"updatedAt\": \"2025-09-15T01:51:09.584Z\"\n                }\n            ],\n            \"totalTasks\": 2,\n            \"completedTasks\": 2,\n            \"pendingTasks\": 0,\n            \"inProgressTasks\": 0\n        },\n        {\n            \"date\": \"2024-12-18\",\n            \"tasks\": [\n                {\n                    \"_id\": \"68c7710dc16dac368032a37c\",\n                    \"title\": \"Team Performance Review\",\n                    \"description\": \"Conduct quarterly team performance reviews and feedback sessions\",\n                    \"status\": \"completed\",\n                    \"deadline\": \"2024-12-18T10:00:00.000Z\",\n                    \"estimatedTime\": 240,\n                    \"actualTime\": 220,\n                    \"userId\": \"68c7710dc16dac368032a372\",\n                    \"createdAt\": \"2025-09-15T01:51:09.584Z\",\n                    \"updatedAt\": \"2025-09-15T01:51:09.584Z\"\n                },\n                {\n                    \"_id\": \"68c7710dc16dac368032a387\",\n                    \"title\": \"Q1 Marketing Campaign\",\n                    \"description\": \"Plan and execute Q1 2025 marketing campaign\",\n                    \"status\": \"completed\",\n                    \"deadline\": \"2024-12-18T13:00:00.000Z\",\n                    \"estimatedTime\": 360,\n                    \"actualTime\": 340,\n                    \"userId\": \"68c7710dc16dac368032a375\",\n                    \"createdAt\": \"2025-09-15T01:51:09.584Z\",\n                    \"updatedAt\": \"2025-09-15T01:51:09.584Z\"\n                },\n                {\n                    \"_id\": \"68c7710dc16dac368032a390\",\n                    \"title\": \"Analytics Dashboard Development\",\n                    \"description\": \"Develop comprehensive analytics dashboard\",\n                    \"status\": \"completed\",\n                    \"deadline\": \"2024-12-18T15:00:00.000Z\",\n                    \"estimatedTime\": 240,\n                    \"actualTime\": 225,\n                    \"userId\": \"68c7710dc16dac368032a378\",\n                    \"createdAt\": \"2025-09-15T01:51:09.584Z\",\n                    \"updatedAt\": \"2025-09-15T01:51:09.584Z\"\n                }\n            ],\n            \"totalTasks\": 3,\n            \"completedTasks\": 3,\n            \"pendingTasks\": 0,\n            \"inProgressTasks\": 0\n        },\n        {\n            \"date\": \"2024-12-19\",\n            \"tasks\": [\n                {\n                    \"_id\": \"68c7710dc16dac368032a37f\",\n                    \"title\": \"Design System Update\",\n                    \"description\": \"Update the design system with new components and guidelines\",\n                    \"status\": \"completed\",\n                    \"deadline\": \"2024-12-19T14:00:00.000Z\",\n                    \"estimatedTime\": 200,\n                    \"actualTime\": 185,\n                    \"userId\": \"68c7710dc16dac368032a373\",\n                    \"createdAt\": \"2025-09-15T01:51:09.584Z\",\n                    \"updatedAt\": \"2025-09-15T01:51:09.584Z\"\n                },\n                {\n                    \"_id\": \"68c7710dc16dac368032a38d\",\n                    \"title\": \"Component Library Development\",\n                    \"description\": \"Develop reusable component library for the application\",\n                    \"status\": \"completed\",\n                    \"deadline\": \"2024-12-19T16:00:00.000Z\",\n                    \"estimatedTime\": 300,\n                    \"actualTime\": 280,\n                    \"userId\": \"68c7710dc16dac368032a377\",\n                    \"createdAt\": \"2025-09-15T01:51:09.584Z\",\n                    \"updatedAt\": \"2025-09-15T01:51:09.584Z\"\n                }\n            ],\n            \"totalTasks\": 2,\n            \"completedTasks\": 2,\n            \"pendingTasks\": 0,\n            \"inProgressTasks\": 0\n        },\n        {\n            \"date\": \"2024-12-20\",\n            \"tasks\": [\n                {\n                    \"_id\": \"68c7710dc16dac368032a384\",\n                    \"title\": \"Database Optimization\",\n                    \"description\": \"Optimize database queries and add necessary indexes\",\n                    \"status\": \"in-progress\",\n                    \"deadline\": \"2024-12-20T09:00:00.000Z\",\n                    \"estimatedTime\": 300,\n                    \"actualTime\": 0,\n                    \"userId\": \"68c7710dc16dac368032a374\",\n                    \"createdAt\": \"2025-09-15T01:51:09.584Z\",\n                    \"updatedAt\": \"2025-09-15T01:51:09.584Z\"\n                },\n                {\n                    \"_id\": \"68c7710dc16dac368032a38a\",\n                    \"title\": \"Infrastructure Security Audit\",\n                    \"description\": \"Conduct comprehensive security audit of all infrastructure\",\n                    \"status\": \"in-progress\",\n                    \"deadline\": \"2024-12-20T09:00:00.000Z\",\n                    \"estimatedTime\": 480,\n                    \"actualTime\": 0,\n                    \"userId\": \"68c7710dc16dac368032a376\",\n                    \"createdAt\": \"2025-09-15T01:51:09.584Z\",\n                    \"updatedAt\": \"2025-09-15T01:51:09.584Z\"\n                },\n                {\n                    \"_id\": \"68c7710dc16dac368032a37b\",\n                    \"title\": \"Project Planning and Roadmap\",\n                    \"description\": \"Create comprehensive project roadmap and timeline for Q1 2025\",\n                    \"status\": \"pending\",\n                    \"deadline\": \"2024-12-20T15:30:00.000Z\",\n                    \"estimatedTime\": 180,\n                    \"actualTime\": 0,\n                    \"userId\": \"68c7710dc16dac368032a372\",\n                    \"createdAt\": \"2025-09-15T01:51:09.584Z\",\n                    \"updatedAt\": \"2025-09-15T01:51:09.584Z\"\n                }\n            ],\n            \"totalTasks\": 3,\n            \"completedTasks\": 0,\n            \"pendingTasks\": 1,\n            \"inProgressTasks\": 2\n        },\n        {\n            \"date\": \"2024-12-21\",\n            \"tasks\": [\n                {\n                    \"_id\": \"68c7710dc16dac368032a380\",\n                    \"title\": \"Mobile App Wireframes\",\n                    \"description\": \"Create detailed wireframes for the mobile application\",\n                    \"status\": \"pending\",\n                    \"deadline\": \"2024-12-21T11:00:00.000Z\",\n                    \"estimatedTime\": 150,\n                    \"actualTime\": 0,\n                    \"userId\": \"68c7710dc16dac368032a373\",\n                    \"createdAt\": \"2025-09-15T01:51:09.584Z\",\n                    \"updatedAt\": \"2025-09-15T01:51:09.584Z\"\n                },\n                {\n                    \"_id\": \"68c7710dc16dac368032a38e\",\n                    \"title\": \"Responsive Design Implementation\",\n                    \"description\": \"Implement responsive design for all screen sizes\",\n                    \"status\": \"in-progress\",\n                    \"deadline\": \"2024-12-21T14:00:00.000Z\",\n                    \"estimatedTime\": 200,\n                    \"actualTime\": 0,\n                    \"userId\": \"68c7710dc16dac368032a377\",\n                    \"createdAt\": \"2025-09-15T01:51:09.584Z\",\n                    \"updatedAt\": \"2025-09-15T01:51:09.584Z\"\n                }\n            ],\n            \"totalTasks\": 2,\n            \"completedTasks\": 0,\n            \"pendingTasks\": 1,\n            \"inProgressTasks\": 1\n        },\n        {\n            \"date\": \"2024-12-22\",\n            \"tasks\": [\n                {\n                    \"_id\": \"68c7710dc16dac368032a37e\",\n                    \"title\": \"Stakeholder Meeting Preparation\",\n                    \"description\": \"Prepare materials and presentations for upcoming stakeholder meeting\",\n                    \"status\": \"pending\",\n                    \"deadline\": \"2024-12-22T09:00:00.000Z\",\n                    \"estimatedTime\": 120,\n                    \"actualTime\": 0,\n                    \"userId\": \"68c7710dc16dac368032a372\",\n                    \"createdAt\": \"2025-09-15T01:51:09.584Z\",\n                    \"updatedAt\": \"2025-09-15T01:51:09.584Z\"\n                },\n                {\n                    \"_id\": \"68c7710dc16dac368032a388\",\n                    \"title\": \"Social Media Strategy\",\n                    \"description\": \"Develop comprehensive social media strategy for 2025\",\n                    \"status\": \"in-progress\",\n                    \"deadline\": \"2024-12-22T10:00:00.000Z\",\n                    \"estimatedTime\": 200,\n                    \"actualTime\": 0,\n                    \"userId\": \"68c7710dc16dac368032a375\",\n                    \"createdAt\": \"2025-09-15T01:51:09.584Z\",\n                    \"updatedAt\": \"2025-09-15T01:51:09.584Z\"\n                },\n                {\n                    \"_id\": \"68c7710dc16dac368032a391\",\n                    \"title\": \"Data Pipeline Setup\",\n                    \"description\": \"Set up automated data pipeline for real-time analytics\",\n                    \"status\": \"in-progress\",\n                    \"deadline\": \"2024-12-22T11:00:00.000Z\",\n                    \"estimatedTime\": 300,\n                    \"actualTime\": 0,\n                    \"userId\": \"68c7710dc16dac368032a378\",\n                    \"createdAt\": \"2025-09-15T01:51:09.584Z\",\n                    \"updatedAt\": \"2025-09-15T01:51:09.584Z\"\n                }\n            ],\n            \"totalTasks\": 3,\n            \"completedTasks\": 0,\n            \"pendingTasks\": 1,\n            \"inProgressTasks\": 2\n        }\n    ],\n    \"totalTasks\": 15,\n    \"completedTasks\": 7,\n    \"pendingTasks\": 3,\n    \"inProgressTasks\": 5\n}"
+				}
+			]
+		},
+		{
+			"name": "calendar - month",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3009/api/calendar/month?month=12&year=2024",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3009",
+					"path": [
+						"api",
+						"calendar",
+						"month"
+					],
+					"query": [
+						{
+							"key": "month",
+							"value": "12"
+						},
+						{
+							"key": "year",
+							"value": "2024"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "calendar - conflicts on a specific day",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3009/api/calendar/collisions?date=2024-12-20",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3009",
+					"path": [
+						"api",
+						"calendar",
+						"collisions"
+					],
+					"query": [
+						{
+							"key": "date",
+							"value": "2024-12-20"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "calendar - conflicts with user filter",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3009/api/calendar/collisions?date=2024-12-20&userId=507f1f77bcf86cd799439011",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3009",
+					"path": [
+						"api",
+						"calendar",
+						"collisions"
+					],
+					"query": [
+						{
+							"key": "date",
+							"value": "2024-12-20"
+						},
+						{
+							"key": "userId",
+							"value": "507f1f77bcf86cd799439011"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "analytics - Get overall completion rate",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3009/api/analytics/completion-rate",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3009",
+					"path": [
+						"api",
+						"analytics",
+						"completion-rate"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "analytics - Get completion rate for specific user",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3009/api/analytics/completion-rate?userId=507f1f77bcf86cd799439011",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3009",
+					"path": [
+						"api",
+						"analytics",
+						"completion-rate"
+					],
+					"query": [
+						{
+							"key": "userId",
+							"value": "507f1f77bcf86cd799439011"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "analytics - Get Productivity Chart - week",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3009/api/analytics/productivity?range=week",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3009",
+					"path": [
+						"api",
+						"analytics",
+						"productivity"
+					],
+					"query": [
+						{
+							"key": "range",
+							"value": "week"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "analytics - Get Productivity Chart - month",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3009/api/analytics/productivity?range=month",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3009",
+					"path": [
+						"api",
+						"analytics",
+						"productivity"
+					],
+					"query": [
+						{
+							"key": "range",
+							"value": "month"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "analytics - Get Productivity Chart - user",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3009/api/analytics/productivity?range=week&userId=68c7710dc16dac368032a372",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3009",
+					"path": [
+						"api",
+						"analytics",
+						"productivity"
+					],
+					"query": [
+						{
+							"key": "range",
+							"value": "week"
+						},
+						{
+							"key": "userId",
+							"value": "68c7710dc16dac368032a372"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "user",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3009/api/users",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3009",
+					"path": [
+						"api",
+						"users"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "auth - login",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"email\": \"admin3@gmail.com\",\r\n    \"password\": \"StrongPass@123\"\r\n  }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3009/api/auth/login",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3009",
+					"path": [
+						"api",
+						"auth",
+						"login"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "auth - login 200 OK",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"email\": \"admin3@gmail.com\",\r\n    \"password\": \"StrongPass@123\"\r\n  }",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3009/api/auth/login",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3009",
+							"path": [
+								"api",
+								"auth",
+								"login"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": null,
+					"header": [
+						{
+							"key": "X-Powered-By",
+							"value": "Express"
+						},
+						{
+							"key": "Vary",
+							"value": "Origin, Accept-Encoding"
+						},
+						{
+							"key": "Access-Control-Allow-Credentials",
+							"value": "true"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "ETag",
+							"value": "W/\"43f-pz/lybtjjKmLMZx1oZw4s+hr79w\""
+						},
+						{
+							"key": "Content-Encoding",
+							"value": "br"
+						},
+						{
+							"key": "Date",
+							"value": "Mon, 15 Sep 2025 08:49:12 GMT"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=5"
+						},
+						{
+							"key": "Transfer-Encoding",
+							"value": "chunked"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"message\": \"OK\",\n    \"status\": 200,\n    \"metadata\": {\n        \"user\": {\n            \"userName\": \"admin3\",\n            \"email\": \"admin3@gmail.com\",\n            \"roleId\": \"admin\"\n        },\n        \"tokens\": {\n            \"accessToken\": \"eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImFkbWluM0BnbWFpbC5jb20iLCJpYXQiOjE3NTc5MjYxNTIsImV4cCI6MTc1NzkyOTc1Mn0.gO5kmXCd4Cz50lwfbZ7a-FyUH_EZYzN4-0hSmQuApgeU1KOdBHWfaSoYPLNk6NvSaZ3WPHpgDWQkyVUi7GaIXjIFzZrIl1xdPZLaWKyGAibu8cN5w5ywNU-tQH_xG4ewC15K6lTg9o8CLARb4bP_IdJ88g2waKFOoCuy9xhAvDpdsJAjPF1_VRDnonrbRTZ_5EBppdTkns8srqLgun9rAmtfMBHXK3osRFke9rIKh_XbzjEG0j8xLVLzyuWNC0GR9f3_PrgsTu9nzqYOz8-gZlgD4Pm7Zn8gD5RsgStGIRKxKA2Jt8yjJcSjVsfTRh8mjqKyenkv5rGbDKOSf20c3Q\",\n            \"refreshToken\": \"eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImFkbWluM0BnbWFpbC5jb20iLCJpYXQiOjE3NTc5MjYxNTIsImV4cCI6MTc1Nzk1NDk1Mn0.P_f9x5sh2UPxPl1sknLCrZCgujeIPzGi3PcwkHWjRnmwBMzVtvUIAp8oHYx5tx8-OKOsezr5HHtXGGckC-JZxyupNGXfs0ZbayCVaF23vc8LQOvJ6ei5hMBkHGCxMgRwOdYxWvQlC8UiOpy057YrT670ZShexyTrj2GZV-jPCEFyb5Mz9tijXV6ByLfENUFHq-zmLvdOIAXGcUjUY4EhWzjTdJBSjWb2bio_z5kUa06DZMXTuJDe4GtrgCWZyffzs5CKOoecvd7gzCpZP0Ocpzd0sJlzLYvQwvZgRLVxQ0iM6OnfWFpWnt_tLWy9__TljxtTntsu9x5_3GO95qZKVw\"\n        }\n    }\n}"
+				}
+			]
+		},
+		{
+			"name": "auth - refresh",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "x-user-id",
+						"value": "{{USER_ID}}",
+						"type": "text"
+					},
+					{
+						"key": "x-refresh-token",
+						"value": "{{CURRENT_REFRESH_TOKEN}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:3009/api/auth/refresh",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3009",
+					"path": [
+						"api",
+						"auth",
+						"refresh"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "auth - login 200 OK",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"email\": \"admin3@gmail.com\",\r\n    \"password\": \"StrongPass@123\"\r\n  }",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3009/api/auth/login",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3009",
+							"path": [
+								"api",
+								"auth",
+								"login"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": null,
+					"header": [
+						{
+							"key": "X-Powered-By",
+							"value": "Express"
+						},
+						{
+							"key": "Vary",
+							"value": "Origin, Accept-Encoding"
+						},
+						{
+							"key": "Access-Control-Allow-Credentials",
+							"value": "true"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "ETag",
+							"value": "W/\"43f-pz/lybtjjKmLMZx1oZw4s+hr79w\""
+						},
+						{
+							"key": "Content-Encoding",
+							"value": "br"
+						},
+						{
+							"key": "Date",
+							"value": "Mon, 15 Sep 2025 08:49:12 GMT"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=5"
+						},
+						{
+							"key": "Transfer-Encoding",
+							"value": "chunked"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"message\": \"OK\",\n    \"status\": 200,\n    \"metadata\": {\n        \"user\": {\n            \"userName\": \"admin3\",\n            \"email\": \"admin3@gmail.com\",\n            \"roleId\": \"admin\"\n        },\n        \"tokens\": {\n            \"accessToken\": \"eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImFkbWluM0BnbWFpbC5jb20iLCJpYXQiOjE3NTc5MjYxNTIsImV4cCI6MTc1NzkyOTc1Mn0.gO5kmXCd4Cz50lwfbZ7a-FyUH_EZYzN4-0hSmQuApgeU1KOdBHWfaSoYPLNk6NvSaZ3WPHpgDWQkyVUi7GaIXjIFzZrIl1xdPZLaWKyGAibu8cN5w5ywNU-tQH_xG4ewC15K6lTg9o8CLARb4bP_IdJ88g2waKFOoCuy9xhAvDpdsJAjPF1_VRDnonrbRTZ_5EBppdTkns8srqLgun9rAmtfMBHXK3osRFke9rIKh_XbzjEG0j8xLVLzyuWNC0GR9f3_PrgsTu9nzqYOz8-gZlgD4Pm7Zn8gD5RsgStGIRKxKA2Jt8yjJcSjVsfTRh8mjqKyenkv5rGbDKOSf20c3Q\",\n            \"refreshToken\": \"eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImFkbWluM0BnbWFpbC5jb20iLCJpYXQiOjE3NTc5MjYxNTIsImV4cCI6MTc1Nzk1NDk1Mn0.P_f9x5sh2UPxPl1sknLCrZCgujeIPzGi3PcwkHWjRnmwBMzVtvUIAp8oHYx5tx8-OKOsezr5HHtXGGckC-JZxyupNGXfs0ZbayCVaF23vc8LQOvJ6ei5hMBkHGCxMgRwOdYxWvQlC8UiOpy057YrT670ZShexyTrj2GZV-jPCEFyb5Mz9tijXV6ByLfENUFHq-zmLvdOIAXGcUjUY4EhWzjTdJBSjWb2bio_z5kUa06DZMXTuJDe4GtrgCWZyffzs5CKOoecvd7gzCpZP0Ocpzd0sJlzLYvQwvZgRLVxQ0iM6OnfWFpWnt_tLWy9__TljxtTntsu9x5_3GO95qZKVw\"\n        }\n    }\n}"
+				},
+				{
+					"name": "auth - refresh 200 OK",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "x-user-id",
+								"value": "{{USER_ID}}",
+								"type": "text"
+							},
+							{
+								"key": "x-refresh-token",
+								"value": "{{CURRENT_REFRESH_TOKEN}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:3009/api/auth/refresh",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3009",
+							"path": [
+								"api",
+								"auth",
+								"refresh"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": null,
+					"header": [
+						{
+							"key": "X-Powered-By",
+							"value": "Express"
+						},
+						{
+							"key": "Vary",
+							"value": "Origin, Accept-Encoding"
+						},
+						{
+							"key": "Access-Control-Allow-Credentials",
+							"value": "true"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "ETag",
+							"value": "W/\"40e-3feF5JUSDi2C7xJZ9EmWkzj0lWk\""
+						},
+						{
+							"key": "Content-Encoding",
+							"value": "br"
+						},
+						{
+							"key": "Date",
+							"value": "Mon, 15 Sep 2025 08:54:12 GMT"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=5"
+						},
+						{
+							"key": "Transfer-Encoding",
+							"value": "chunked"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"message\": \"OK\",\n    \"status\": 200,\n    \"metadata\": {\n        \"tokens\": {\n            \"accessToken\": \"eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OGM3ZDEyYjE1YmU2MDVhN2IzYjZmNzciLCJpYXQiOjE3NTc5MjY0NTIsImV4cCI6MTc1NzkzMDA1Mn0.CGma8trqUpKEeEzrvyl4rk4l7EMr7a2iDl6AtY0DA8rV7jQws8mKpvRAaX2cd_g4KC2MkiotxmtoeNLbw-dGrvv_N2eNItRp3YSrfK_11sSQdrUhjC0AqECfTTy3f3zgajS9lNNOVYvmPlYv2_eCGmcqJ_JWdJx07327MTmC52HKdkGkQUoCFqHopmumADzvFNXhp0Isc23jljuw1mG3PLSXqs7yoCr0IiMVG85htaS05ouMXrxfTZmk60BqCqqjTkymT-CkecluB26CQ_lyQNZys7VtvMNx-H1NYLHnWlLhW5E8V1bCMrdThl_ja9kHO5tVIcfczBM1D8EKvpbdGg\",\n            \"refreshToken\": \"eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OGM3ZDEyYjE1YmU2MDVhN2IzYjZmNzciLCJpYXQiOjE3NTc5MjY0NTIsImV4cCI6MTc1Nzk1NTI1Mn0.Tub6ZKEvhMPXRr5e6kFblBFABM8rY8sIDegCF_YA2Z2vLHX9aLwNf3YzZzI58SklJEHi7L_bCEgdMXI60Ktqjc3QtvGLLWO5KxlWE8QmNVzkwrGxLN1gJkm1JwbPzXkOO_qfC2AJTQYB69Ef6PwnFmTLDDYlkPzmLkIhUDyVhEynCL_YMhcNgTvG7_hC8MNA4U2LQeM5JhzUprpn6UN-iucjeu6bJoFs9HucQex3rD7Vdi0wjv-U74JOEr0noL_NcDItKrECHDuCIUlw3WtPuGW5eqN9TkYm3HcbL2SbzehfFegEkWiySTz0gqVNainjIIFc5Zv9OYb3FnLyHWgRgg\"\n        }\n    }\n}"
+				}
+			]
+		},
+		{
+			"name": "auth - register",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"userName\": \"admin3\",\r\n    \"email\": \"admin3@gmail.com\",\r\n    \"password\": \"StrongPass@123\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3009/api/auth/register",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3009",
+					"path": [
+						"api",
+						"auth",
+						"register"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "auth - register 201 Created",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"userName\": \"admin3\",\r\n    \"email\": \"admin3@gmail.com\",\r\n    \"password\": \"StrongPass@123\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3009/api/auth/register",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3009",
+							"path": [
+								"api",
+								"auth",
+								"register"
+							]
+						}
+					},
+					"status": "Created",
+					"code": 201,
+					"_postman_previewlanguage": null,
+					"header": [
+						{
+							"key": "X-Powered-By",
+							"value": "Express"
+						},
+						{
+							"key": "Vary",
+							"value": "Origin, Accept-Encoding"
+						},
+						{
+							"key": "Access-Control-Allow-Credentials",
+							"value": "true"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "ETag",
+							"value": "W/\"4cb-k19i9SftHJBaJQRiY+hNa2gUzC0\""
+						},
+						{
+							"key": "Content-Encoding",
+							"value": "br"
+						},
+						{
+							"key": "Date",
+							"value": "Mon, 15 Sep 2025 08:41:16 GMT"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=5"
+						},
+						{
+							"key": "Transfer-Encoding",
+							"value": "chunked"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"message\": \"Success\",\n    \"status\": 200,\n    \"metadata\": {\n        \"code\": 201,\n        \"metadata\": {\n            \"user\": {\n                \"id\": \"68c7d12b15be605a7b3b6f77\",\n                \"userName\": \"admin3\",\n                \"email\": \"admin3@gmail.com\"\n            },\n            \"tokens\": {\n                \"accessToken\": \"eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OGM3ZDEyYjE1YmU2MDVhN2IzYjZmNzciLCJlbWFpbCI6ImFkbWluM0BnbWFpbC5jb20iLCJpYXQiOjE3NTc5MjU2NzYsImV4cCI6MTc1NzkyOTI3Nn0.a2nCFDZAsWhXsLPL96w0op_2PZltUF5B5th7xQ3WWdEZ9za_-f8lC7KmIloZcMNY3BtFOD34k0HIJX5yKg2pR4_Z-wScXDoxFLI9KdCThn8fiIMXvffIDjiEnnShkSkReftaZpxhbU_grKPRWZTIb7LkbrnKHOnBMkkLpimCQ2MTa7LKy7sn0WgZDcboYByOWi7CXwSl0b3N8ziWpT04oPjPJHlD6ZpoY0KrlGcznHbBgZRl1NrlDpAuDkcK-CsIXxUzjDSU-o1h2GZSgjnDnUoafWf9rGw2ke0kEO9YXlFxT3Yn_d2NF7HbnRBuw2XG2yGq2swQzXsrcmMRtpJcfQ\",\n                \"refreshToken\": \"eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OGM3ZDEyYjE1YmU2MDVhN2IzYjZmNzciLCJlbWFpbCI6ImFkbWluM0BnbWFpbC5jb20iLCJpYXQiOjE3NTc5MjU2NzYsImV4cCI6MTc1Nzk1NDQ3Nn0.ObrCUZCw0YGBj5OfTgrPupoVaKawl4HIzY6ad7DmsNm9mFJtof8aEetvyIZzyUnZI1ac9K1qKPm2PpJiXQfkbY8zmVeIQka9fMz_iJtp_ABtR352N_JyPBirTfchSB75Zor-G4RI3ucfB6T5ga0ruEsZzaTWNNzgAysXtbGznSZKcO6kKVXfmK-WkF-tsj4P2lEw6YQhycrrgyHmVthwVfll8jurfV6ize5t2vAr3-jc0dfAyDWB0UZOqxHnNrb18Ot0Z1cLrjzd6d98NUDNuVgfv42qnMVc445b1fXUJcHgnFPyy8tfEDUtObfMv8rkYWQ3fTdTmdpsLYq14ciOVQ\"\n            }\n        }\n    }\n}"
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "task_id",
+			"value": "",
+			"type": "default"
+		},
+		{
+			"key": "CURRENT_REFRESH_TOKEN",
+			"value": "",
+			"type": "default"
+		},
+		{
+			"key": "USER_ID",
+			"value": "",
+			"type": "default"
+		}
+	]
+}
